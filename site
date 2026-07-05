@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bondstone Design — Luxury Interior Design &amp; Build, Abuja</title>
+<meta name="description" content="Bondstone Design &amp; Build Services is a luxury interior design and contracting studio in Abuja, Nigeria — one firm from concept through construction, finishing, and styling.">
+<!--
+  BONDSTONE DESIGN — master build v1.0
+  ─────────────────────────────────────
+  BEFORE LAUNCH, REPLACE:
+  1. All [data-slot="image"] material fields with real project / concept photography.
+  2. Contact email + phone in the footer and the ENQUIRY_EMAIL constant in the script
+     (currently hello@bondstonedesign.com — verify ownership first).
+  3. Instagram / Pinterest hrefs in the footer.
+  4. Wire the enquiry form to a real endpoint (Formspree, Basin, or custom) —
+     it currently composes a pre-filled email as a no-backend fallback.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────  TOKENS  ───────────────────────── */
+:root{
+  --travertine:#EFE9DD;      /* page foundation */
+  --bone:#F6F2EA;            /* raised surfaces */
+  --sand:#E4DCCB;            /* section alternation */
+  --ink:#211D18;             /* primary text */
+  --umber:#5C5347;           /* secondary text */
+  --brass:#9A7B3F;           /* accent — actions, italics */
+  --brass-deep:#7C6231;
+  --walnut:#43301F;          /* dark grounding */
+  --night:#26211B;           /* dark sections (enquiry, footer) */
+  --terracotta:#A85D3F;      /* sparing warmth */
+  --linen:#D9D0BE;
+  --hairline:rgba(67,48,31,.18);
+  --hairline-dark:rgba(239,233,221,.16);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Alegreya Sans',system-ui,sans-serif;
+  --max:1220px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  font-weight:400;
+  color:var(--ink);
+  background:var(--travertine);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--brass);color:var(--bone)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* ─────────────────────────  UTILITIES  ───────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--brass);font-weight:500;
+}
+.eyebrow.dim{color:var(--umber)}
+.display{
+  font-family:var(--display);font-weight:500;line-height:1.04;
+  letter-spacing:-.005em;
+}
+.display em{font-style:italic;color:var(--brass);font-weight:400}
+.lede{
+  font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--umber);
+  max-width:56ch;font-weight:400;
+}
+.rule{border:none;border-top:1px solid var(--hairline);margin:0}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* ─────────────────────────  HEADER  ───────────────────────── */
+header{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb,var(--travertine) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hairline);
+  transition:box-shadow .3s var(--ease);
+}
+header.scrolled{box-shadow:0 6px 30px rgba(33,29,24,.07)}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;padding:18px clamp(20px,4vw,48px);
+  max-width:var(--max);margin:0 auto;
+}
+.wordmark{line-height:1.1;flex-shrink:0}
+.wordmark .wm-top{
+  font-family:var(--display);font-weight:600;font-size:1.28rem;
+  letter-spacing:.24em;color:var(--ink);
+}
+.wordmark .wm-sub{
+  font-size:.62rem;letter-spacing:.42em;color:var(--brass);
+  text-transform:uppercase;font-weight:500;
+}
+.nav-links{display:flex;gap:clamp(16px,2.4vw,34px);align-items:center}
+.nav-links a{
+  font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink);position:relative;padding:6px 0;font-weight:500;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--brass);transition:width .35s var(--ease);
+}
+.nav-links a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+  padding:14px 28px;transition:all .3s var(--ease);
+}
+.btn-outline{border:1px solid var(--brass);color:var(--brass-deep)}
+.btn-outline:hover{background:var(--brass);color:var(--bone)}
+.btn-solid{background:var(--ink);color:var(--bone)}
+.btn-solid:hover{background:var(--walnut)}
+.btn-gold{background:var(--brass);color:var(--bone)}
+.btn-gold:hover{background:var(--brass-deep)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;padding:8px}
+.menu-toggle span{width:24px;height:1.5px;background:var(--ink);transition:.3s var(--ease)}
+
+/* ─────────────────────────  HERO  ───────────────────────── */
+.hero{padding:clamp(64px,10vh,130px) 0 clamp(48px,7vh,90px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);margin:22px 0 30px}
+.hero .lede{margin-bottom:44px}
+.hero-ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.link-quiet{
+  font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+  color:var(--umber);border-bottom:1px solid var(--hairline);padding-bottom:4px;
+  transition:color .3s,border-color .3s;
+}
+.link-quiet:hover{color:var(--brass-deep);border-color:var(--brass)}
+.hero-panel{position:relative}
+.hero-caption{
+  margin-top:14px;display:flex;justify-content:space-between;gap:12px;
+  font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--umber);
+}
+
+/* material fields — CSS-composed placeholders for photography */
+.material-field{
+  position:relative;overflow:hidden;width:100%;
+  aspect-ratio:4/5;background:var(--sand);
+}
+.material-field.wide{aspect-ratio:16/9}
+.material-field.square{aspect-ratio:1/1}
+.mf-travertine{
+  background:
+    repeating-linear-gradient(93deg,rgba(122,101,74,.06) 0 2px,transparent 2px 9px),
+    repeating-linear-gradient(0deg,rgba(122,101,74,.05) 0 1px,transparent 1px 26px),
+    radial-gradient(120% 90% at 20% 10%,#F3EDE0 0%,#E7DECB 46%,#D8CCB2 100%);
+}
+.mf-brass{
+  background:
+    linear-gradient(115deg,rgba(255,244,214,.35) 0%,transparent 34%),
+    repeating-linear-gradient(115deg,rgba(63,45,16,.12) 0 1px,transparent 1px 7px),
+    linear-gradient(160deg,#C7A45B 0%,#9A7B3F 42%,#6E5426 78%,#8C6E33 100%);
+}
+.mf-walnut{
+  background:
+    repeating-linear-gradient(88deg,rgba(20,10,4,.22) 0 2px,transparent 2px 14px),
+    repeating-linear-gradient(92deg,rgba(255,214,166,.05) 0 1px,transparent 1px 22px),
+    linear-gradient(150deg,#5A4028 0%,#43301F 55%,#2E1F12 100%);
+}
+.mf-terracotta{
+  background:
+    radial-gradient(90% 80% at 78% 18%,rgba(255,226,199,.28) 0%,transparent 55%),
+    repeating-linear-gradient(0deg,rgba(84,32,14,.08) 0 3px,transparent 3px 11px),
+    linear-gradient(160deg,#C07753 0%,#A85D3F 52%,#83432B 100%);
+}
+.mf-linen{
+  background:
+    repeating-linear-gradient(0deg,rgba(120,104,80,.09) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(120,104,80,.09) 0 1px,transparent 1px 4px),
+    linear-gradient(140deg,#E8E0CE 0%,#D9D0BE 60%,#CCC1AA 100%);
+}
+.mf-raffia{
+  background:
+    repeating-linear-gradient(45deg,rgba(94,72,38,.13) 0 3px,transparent 3px 10px),
+    repeating-linear-gradient(-45deg,rgba(94,72,38,.10) 0 3px,transparent 3px 10px),
+    linear-gradient(150deg,#D9C39A 0%,#C4AB7C 55%,#A98F5F 100%);
+}
+.mf-dusk{
+  background:
+    radial-gradient(120% 100% at 18% 0%,rgba(199,164,91,.35) 0%,transparent 46%),
+    linear-gradient(165deg,#4E3E2B 0%,#332818 48%,#211a10 100%);
+}
+.mf-label{
+  position:absolute;left:18px;bottom:16px;
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,252,244,.9);font-weight:500;
+  background:rgba(33,29,24,.34);padding:7px 12px;backdrop-filter:blur(3px);
+}
+.mf-label.dark{color:var(--walnut);background:rgba(246,242,234,.55)}
+.material-field::after{ /* subtle grain */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);
+  background-size:5px 5px;mix-blend-mode:multiply;
+}
+
+/* ─────────────────────────  MANIFESTO  ───────────────────────── */
+.manifesto{background:var(--sand);padding:clamp(72px,11vh,140px) 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.manifesto-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,90px)}
+.manifesto h2{font-size:clamp(2.2rem,4.6vw,3.9rem);margin:20px 0 28px}
+.pov-card{
+  background:var(--bone);border:1px solid var(--hairline);
+  padding:clamp(26px,3vw,42px);align-self:start;
+}
+.pov-card p{color:var(--umber);margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);margin-top:clamp(44px,6vh,72px)}
+.pillar{background:var(--sand);padding:clamp(22px,2.6vw,36px)}
+.pillar h3{font-family:var(--display);font-weight:500;font-size:1.45rem;margin:12px 0 10px}
+.pillar p{font-size:.95rem;color:var(--umber)}
+
+/* ─────────────────────────  COMMISSIONS  ───────────────────────── */
+.commissions{padding:clamp(72px,11vh,140px) 0}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,6vh,64px)}
+.section-head h2{font-size:clamp(2.2rem,4.6vw,3.9rem);margin-top:18px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+.svc{
+  background:var(--travertine);padding:clamp(26px,3vw,42px);
+  transition:background .4s var(--ease);position:relative;
+}
+.svc:hover{background:var(--bone)}
+.svc .svc-tag{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.svc h3{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.15;margin:14px 0 12px}
+.svc p{font-size:.96rem;color:var(--umber)}
+.svc .svc-line{
+  position:absolute;left:0;top:0;height:2px;width:0;background:var(--brass);
+  transition:width .5s var(--ease);
+}
+.svc:hover .svc-line{width:100%}
+
+/* ─────────────────────────  CONCEPT STUDIES  ───────────────────────── */
+.studies{background:var(--bone);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:clamp(72px,11vh,140px) 0}
+.studies-controls{display:flex;gap:10px}
+.arrow-btn{
+  width:52px;height:52px;border:1px solid var(--brass);color:var(--brass-deep);
+  display:grid;place-items:center;font-size:1.1rem;transition:.3s var(--ease);
+}
+.arrow-btn:hover{background:var(--brass);color:var(--bone)}
+.arrow-btn:disabled{opacity:.3;cursor:default}
+.arrow-btn:disabled:hover{background:none;color:var(--brass-deep)}
+.studies-track{
+  display:flex;gap:clamp(20px,2.6vw,36px);overflow-x:auto;
+  scroll-snap-type:x mandatory;padding-bottom:14px;
+  scrollbar-width:none;
+}
+.studies-track::-webkit-scrollbar{display:none}
+.study{flex:0 0 min(78vw,460px);scroll-snap-align:start}
+.study figure{position:relative}
+.study figcaption{padding-top:20px}
+.study h3{font-family:var(--display);font-weight:500;font-size:1.8rem;margin-bottom:8px}
+.study .study-cat{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);font-weight:500}
+.study p{color:var(--umber);font-size:.98rem;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  border:1px solid var(--brass);color:var(--brass-deep);padding:6px 12px;
+}
+.studies-note{margin-top:34px;font-size:.86rem;color:var(--umber);font-style:italic;max-width:64ch}
+
+/* ─────────────────────────  TOUCH ARCHIVE  ───────────────────────── */
+.archive{padding:clamp(72px,11vh,140px) 0}
+.archive-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.swatch{
+  aspect-ratio:1/1;position:relative;border:1px solid var(--hairline);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  overflow:hidden;
+}
+.swatch:hover,.swatch:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(33,29,24,.16)}
+.swatch.active{outline:2px solid var(--brass);outline-offset:2px}
+.swatch span{
+  position:absolute;left:10px;bottom:8px;font-size:.58rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:700;color:rgba(255,252,244,.92);
+  text-shadow:0 1px 6px rgba(0,0,0,.35);
+}
+.swatch.light span{color:var(--walnut);text-shadow:none}
+.archive-stage{position:sticky;top:110px}
+.archive-note{
+  background:var(--bone);border:1px solid var(--hairline);
+  padding:clamp(24px,2.8vw,38px);margin-top:-1px;
+}
+.archive-note h3{font-family:var(--display);font-weight:500;font-size:1.7rem;margin-bottom:8px;transition:opacity .3s}
+.archive-note p{color:var(--umber);transition:opacity .3s}
+.archive-note.fading h3,.archive-note.fading p{opacity:0}
+
+/* ─────────────────────────  PROCESS  ───────────────────────── */
+.process{background:var(--sand);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:clamp(72px,11vh,140px) 0}
+.steps{margin-top:clamp(44px,7vh,70px);display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,3.5vw,60px);padding:clamp(34px,4.6vh,56px) 0;
+  border-top:1px solid var(--hairline);align-items:start;
+}
+.step:last-child{border-bottom:1px solid var(--hairline)}
+.step-num{
+  font-family:var(--display);font-size:clamp(2.6rem,4.6vw,4rem);font-weight:400;
+  color:var(--linen);-webkit-text-stroke:1px var(--brass);color:transparent;line-height:1;
+}
+.step h3{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:12px}
+.step p{color:var(--umber)}
+.deliverables{list-style:none;display:grid;gap:12px;padding-top:8px}
+.deliverables li{
+  font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--umber);
+  font-weight:500;display:flex;align-items:center;gap:14px;
+}
+.deliverables li::before{content:"";width:26px;height:1px;background:var(--brass);flex-shrink:0}
+
+/* ─────────────────────────  JOURNAL  ───────────────────────── */
+.journal{padding:clamp(72px,11vh,120px) 0}
+.journal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.journal h2{font-size:clamp(2.1rem,4vw,3.4rem);margin:18px 0 20px}
+.subscribe{display:flex;gap:16px;align-items:flex-end;border-bottom:1px solid var(--hairline);padding-bottom:12px}
+.subscribe input{
+  flex:1;background:none;border:none;font:inherit;font-size:1.05rem;
+  color:var(--ink);padding:10px 0;min-width:0;
+}
+.subscribe input::placeholder{color:var(--umber);opacity:.7}
+.subscribe input:focus{outline:none}
+.fine{font-size:.8rem;color:var(--umber);margin-top:12px;opacity:.85}
+
+/* ─────────────────────────  ENQUIRY  ───────────────────────── */
+.enquiry{background:var(--night);color:var(--bone);padding:clamp(80px,12vh,150px) 0}
+.enquiry .eyebrow{color:var(--brass)}
+.enquiry-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px)}
+.enquiry h2{font-size:clamp(2.3rem,4.6vw,3.9rem);margin:18px 0 24px;color:var(--bone)}
+.enquiry .lede{color:rgba(246,242,234,.72)}
+.take-on{margin-top:40px;display:grid;gap:12px;list-style:none}
+.take-on li{display:flex;gap:14px;align-items:baseline;color:rgba(246,242,234,.82);font-size:.98rem}
+.take-on li::before{content:"";width:22px;height:1px;background:var(--brass);flex-shrink:0;transform:translateY(-4px)}
+.enquiry-priority{margin-top:36px;font-size:.9rem;color:rgba(246,242,234,.6);font-style:italic;max-width:44ch}
+.form-block{display:grid;gap:34px}
+.field-label{
+  display:block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(246,242,234,.6);font-weight:500;margin-bottom:14px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  border:1px solid var(--hairline-dark);color:rgba(246,242,234,.85);
+  padding:12px 20px;font-size:.86rem;transition:.25s var(--ease);
+}
+.chip:hover{border-color:var(--brass)}
+.chip.selected{background:var(--brass);border-color:var(--brass);color:var(--night);font-weight:500}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.f-input,.f-area{
+  width:100%;background:rgba(246,242,234,.04);border:1px solid var(--hairline-dark);
+  color:var(--bone);font:inherit;font-size:1rem;padding:15px 16px;transition:border-color .25s;
+}
+.f-input:focus,.f-area:focus{outline:none;border-color:var(--brass)}
+.f-input::placeholder,.f-area::placeholder{color:rgba(246,242,234,.38)}
+.f-area{min-height:130px;resize:vertical}
+.form-note{font-size:.8rem;color:rgba(246,242,234,.45)}
+.form-status{font-size:.92rem;color:var(--brass);min-height:1.4em}
+
+/* ─────────────────────────  FOOTER  ───────────────────────── */
+footer{background:#1C1712;color:rgba(246,242,234,.78);padding:clamp(60px,9vh,100px) 0 40px;border-top:1px solid rgba(154,123,63,.25)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.foot-grid h4{
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);
+  font-weight:500;margin-bottom:20px;
+}
+footer .wm-top{color:var(--bone)}
+.foot-tag{font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;color:var(--bone);line-height:1.25;margin:22px 0 16px}
+.foot-tag em{font-style:italic;color:var(--brass)}
+.foot-desc{font-size:.95rem;max-width:38ch;color:rgba(246,242,234,.6)}
+.foot-links{list-style:none;display:grid;gap:12px}
+.foot-links a{transition:color .25s}
+.foot-links a:hover{color:var(--brass)}
+.foot-contact p{margin-bottom:10px;font-size:.98rem}
+.foot-contact a{border-bottom:1px solid rgba(154,123,63,.4);transition:border-color .25s}
+.foot-contact a:hover{border-color:var(--brass)}
+.socials{display:flex;gap:22px;margin-top:22px}
+.socials a{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:rgba(246,242,234,.65)}
+.socials a:hover{color:var(--brass)}
+.foot-base{
+  margin-top:clamp(44px,7vh,70px);padding-top:26px;
+  border-top:1px solid rgba(246,242,234,.1);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:.82rem;color:rgba(246,242,234,.45);
+}
+.foot-base a:hover{color:var(--brass)}
+
+/* ─────────────────────────  RESPONSIVE  ───────────────────────── */
+@media (max-width:980px){
+  .hero-grid,.manifesto-grid,.archive-grid,.enquiry-grid,.journal-grid,.section-head{grid-template-columns:1fr}
+  .svc-grid,.pillars{grid-template-columns:1fr 1fr}
+  .step{grid-template-columns:70px 1fr;grid-template-rows:auto auto}
+  .step .deliverables{grid-column:2}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .archive-stage{position:static}
+}
+@media (max-width:680px){
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--travertine);border-bottom:1px solid var(--hairline);
+    flex-direction:column;align-items:flex-start;padding:24px clamp(20px,4vw,48px);gap:20px;
+  }
+  .nav-links.open{display:flex}
+  .menu-toggle{display:flex}
+  .nav .btn{display:none}
+  .svc-grid,.pillars,.f-row,.foot-grid{grid-template-columns:1fr}
+  .subscribe{flex-direction:column;align-items:stretch;border-bottom:none}
+  .subscribe input{border-bottom:1px solid var(--hairline)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="siteHeader">
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="wordmark" aria-label="Bondstone Design — home">
+      <div class="wm-top">BONDSTONE</div>
+      <div class="wm-sub">Design</div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#commissions">Commissions</a>
+      <a href="#studies">Design Direction</a>
+      <a href="#studio">Studio</a>
+      <a href="#process">Process</a>
+      <a href="#journal">Journal</a>
+    </div>
+    <a href="#enquire" class="btn btn-outline">Enquire</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Luxury Interior Design &amp; Build — Abuja</p>
+      <h1 class="display">Quiet Authority,<br><em>Engineered.</em></h1>
+      <p class="lede">One firm. Concept through construction, finishing, and styling — a single standard of excellence from first sketch to final detail.</p>
+      <div class="hero-ctas">
+        <a href="#enquire" class="btn btn-solid">Begin a Conversation</a>
+        <a href="#studies" class="link-quiet">View Design Direction</a>
+      </div>
+    </div>
+    <div class="hero-panel reveal">
+      <!-- Replace this material field with a full-bleed hero photograph -->
+      <div class="material-field mf-dusk" data-slot="image" role="img" aria-label="Warm evening interior — placeholder for hero photography">
+        <span class="mf-label">Modern Classic · Turnkey</span>
+      </div>
+      <div class="hero-caption"><span>African material intelligence</span><span>Est. Abuja</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MANIFESTO ═══════════ -->
+<section class="manifesto" id="studio">
+  <div class="wrap">
+    <div class="manifesto-grid">
+      <div class="reveal">
+        <p class="eyebrow">Brand Manifesto</p>
+        <h2 class="display">Collected, not decorated — a home with <em>provenance</em>, restraint, and soul.</h2>
+        <p class="lede">Bondstone Design &amp; Build Services exists for clients who expect more than a beautiful finish. We craft spaces where architecture, material, and light resolve into one statement — a quietly confident composition that feels inevitable. Our work is not a sequence of purchases; it is a curatorial act, grounded in the story of how you live.</p>
+      </div>
+      <aside class="pov-card reveal">
+        <p class="eyebrow dim">Our Point of View</p>
+        <p>We design with provenance — stone with memory, timber with warmth, metal that glows softly in evening light. Every surface is intentional, every join a mark of craftsmanship. Luxury is felt in the details you do not immediately notice, but always remember.</p>
+      </aside>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <p class="eyebrow dim">01 · Discipline</p>
+        <h3>Design-Build, Integrated</h3>
+        <p>Design authorship and construction delivery under one standard — the vision that leaves the concept room is the one that reaches the site.</p>
+      </div>
+      <div class="pillar reveal">
+        <p class="eyebrow dim">02 · Rigour</p>
+        <h3>Material Intelligence</h3>
+        <p>Every surface, finish, and fixture is specified with sourcing, lead time, and constructability considered from day one.</p>
+      </div>
+      <div class="pillar reveal">
+        <p class="eyebrow dim">03 · Identity</p>
+        <h3>African, Not Decorative</h3>
+        <p>Our identity lives in the material — in the weave, the warmth, the light — not in pattern applied after the fact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMMISSIONS ═══════════ -->
+<section class="commissions" id="commissions">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">Commissions</p>
+        <h2 class="display">A single studio for concept, craft, and <em>complete delivery</em>.</h2>
+      </div>
+      <p class="lede reveal">We combine creative direction with technical delivery, ensuring every finish, joinery detail, and site decision holds to one standard of excellence. Discovery → Concept → Design → Delivery — one accountable partner from first briefing to final styling.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Authorship</p>
+        <h3>Integrated Interior Design</h3>
+        <p>Spatial planning, mood, and material narratives curated as a cohesive editorial story.</p>
+      </div>
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Execution</p>
+        <h3>Design-Build Delivery</h3>
+        <p>Construction, MEP coordination, and site management aligned to the design vision.</p>
+      </div>
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Residential</p>
+        <h3>Private Homes &amp; Penthouses</h3>
+        <p>Bespoke residences and villas shaped by refined materiality and calm luxury.</p>
+      </div>
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Asset</p>
+        <h3>Luxury Short-Let &amp; Serviced Residences</h3>
+        <p>Hospitality-grade interiors engineered for durability, guest delight, and elevated revenue.</p>
+      </div>
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Hospitality</p>
+        <h3>Boutique Hotels &amp; Lounges</h3>
+        <p>Lobbies, suites, and lounges with layered narratives and quietly memorable moments.</p>
+      </div>
+      <div class="svc reveal"><span class="svc-line"></span>
+        <p class="svc-tag">Retail</p>
+        <h3>High-End Brand Environments</h3>
+        <p>Experiential spaces crafted to elevate product, flow, and visual identity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONCEPT STUDIES ═══════════ -->
+<section class="studies" id="studies">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">Design Direction</p>
+        <h2 class="display">Concept <em>Studies</em>.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede">Each study explores the material language, spatial rhythm, and atmosphere that define a Bondstone interior — developed from real design thinking, presented as creative direction.</p>
+        <div class="studies-controls" style="margin-top:26px">
+          <button class="arrow-btn" id="prevStudy" aria-label="Previous study">&#8592;</button>
+          <button class="arrow-btn" id="nextStudy" aria-label="Next study">&#8594;</button>
+        </div>
+      </div>
+    </div>
+    <div class="studies-track" id="studiesTrack" tabindex="0" aria-label="Concept studies carousel">
+      <article class="study reveal">
+        <figure>
+          <div class="material-field mf-travertine" data-slot="image" role="img" aria-label="Travertine and brass living space — placeholder for concept render">
+            <span class="mf-label dark">Concept Render Slot</span>
+          </div>
+          <figcaption>
+            <p class="study-cat">Residential Study</p>
+            <h3>The Maitama Study</h3>
+            <p>A concept study in travertine and burnished brass — exploring volumetric weight and the interplay of natural light across warm mineral surfaces.</p>
+            <div class="tags"><span class="tag">Travertine</span><span class="tag">Brass</span><span class="tag">Walnut</span><span class="tag">Linen</span></div>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="study reveal">
+        <figure>
+          <div class="material-field mf-linen" data-slot="image" role="img" aria-label="Woven texture bedroom sanctuary — placeholder for concept render">
+            <span class="mf-label dark">Concept Render Slot</span>
+          </div>
+          <figcaption>
+            <p class="study-cat">Sanctuary Study</p>
+            <h3>Tufa House</h3>
+            <p>A concept study in woven texture and earth tones — the bedroom as sanctuary, where artisanal materials compose silence.</p>
+            <div class="tags"><span class="tag">Woven</span><span class="tag">Terracotta</span><span class="tag">Plaster</span></div>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="study reveal">
+        <figure>
+          <div class="material-field mf-terracotta" data-slot="image" role="img" aria-label="Terracotta lounge concept — placeholder for concept render">
+            <span class="mf-label">Concept Render Slot</span>
+          </div>
+          <figcaption>
+            <p class="study-cat">Hospitality Study</p>
+            <h3>The Velvet Lobby</h3>
+            <p>A welcome space dressed in velvet and artisan textiles, designed to glow softly from dusk to midnight.</p>
+            <div class="tags"><span class="tag">Velvet</span><span class="tag">Aged Gold</span><span class="tag">Raffia</span></div>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="study reveal">
+        <figure>
+          <div class="material-field mf-brass" data-slot="image" role="img" aria-label="Brass and stone retail gallery concept — placeholder for concept render">
+            <span class="mf-label">Concept Render Slot</span>
+          </div>
+          <figcaption>
+            <p class="study-cat">Retail Study</p>
+            <h3>The Object Gallery</h3>
+            <p>A spatial runway for product, where every surface is calibrated for gloss, tactility, and shadow.</p>
+            <div class="tags"><span class="tag">Stone Plinth</span><span class="tag">Brass</span><span class="tag">Shadow</span></div>
+          </figcaption>
+        </figure>
+      </article>
+    </div>
+    <p class="studies-note reveal">Studies are presented as creative direction. As commissioned work completes, this collection will evolve into a portfolio of delivered projects.</p>
+  </div>
+</section>
+
+<!-- ═══════════ TOUCH ARCHIVE ═══════════ -->
+<section class="archive" id="archive">
+  <div class="wrap archive-grid">
+    <div class="reveal">
+      <p class="eyebrow">Materiality</p>
+      <h2 class="display" style="font-size:clamp(2.1rem,4vw,3.4rem);margin:18px 0 20px">The Touch <em>Archive</em>.</h2>
+      <p class="lede">Our atelier palette: soft stone, walnut warmth, and quiet metallics — composed for longevity and patina. Select a material to read its role in the Bondstone language.</p>
+      <div class="swatches" role="tablist" aria-label="Material palette">
+        <button class="swatch mf-travertine light active" role="tab" aria-selected="true" data-m="travertine"><span>Travertine</span></button>
+        <button class="swatch mf-brass" role="tab" aria-selected="false" data-m="brass"><span>Brass</span></button>
+        <button class="swatch mf-walnut" role="tab" aria-selected="false" data-m="walnut"><span>Walnut</span></button>
+        <button class="swatch mf-terracotta" role="tab" aria-selected="false" data-m="terracotta"><span>Terracotta</span></button>
+        <button class="swatch mf-linen light" role="tab" aria-selected="false" data-m="linen"><span>Linen</span></button>
+        <button class="swatch mf-raffia light" role="tab" aria-selected="false" data-m="raffia"><span>Raffia</span></button>
+      </div>
+    </div>
+    <div class="archive-stage reveal">
+      <div class="material-field wide" id="archiveField" data-slot="image">
+        <span class="mf-label dark" id="archiveLabel">Travertine</span>
+      </div>
+      <div class="archive-note" id="archiveNote">
+        <h3 id="archiveTitle">Travertine</h3>
+        <p id="archiveBody">The foundation stone of the Bondstone palette — porous, warm, and honest about its age. We use it where light needs somewhere soft to land.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROCESS ═══════════ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">The Blueprint</p>
+      <h2 class="display" style="font-size:clamp(2.2rem,4.6vw,3.9rem);margin-top:18px">From first conversation <em>to final detail</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Discovery</h3>
+          <p>We listen before we draw. A structured conversation about how you live, what you value, and what the space must do — paired with a thorough site and brief analysis.</p>
+        </div>
+        <ul class="deliverables"><li>Site survey</li><li>Client brief</li><li>Budget framework</li><li>Timeline mapping</li></ul>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Concept</h3>
+          <p>The design idea takes shape: material palettes, spatial strategies, mood direction, and key references — presented as a cohesive vision you can feel, not just see.</p>
+        </div>
+        <ul class="deliverables"><li>Mood &amp; material boards</li><li>Spatial planning</li><li>Concept renders</li><li>Design narrative</li></ul>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div>
+          <h3>Design</h3>
+          <p>Every detail is resolved to construction level: finishes specified, fixtures sourced, joinery drawn, lighting engineered. Nothing is left to the site to decide.</p>
+        </div>
+        <ul class="deliverables"><li>Detailed drawings</li><li>FF&amp;E specification</li><li>Joinery design</li><li>Lighting layout</li></ul>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Delivery</h3>
+          <p>Build, install, and style — managed by the same team that designed it. One standard of excellence from first fix to final cushion.</p>
+        </div>
+        <ul class="deliverables"><li>Construction management</li><li>Quality control</li><li>Installation</li><li>Styling &amp; handover</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ JOURNAL ═══════════ -->
+<section class="journal" id="journal">
+  <div class="wrap journal-grid">
+    <div class="reveal">
+      <p class="eyebrow">The Journal</p>
+      <h2 class="display">Notes on <em>Living Well</em>.</h2>
+      <p class="lede">Periodic dispatches on material, craft, and the art of making spaces that endure — from the Bondstone studio to your inbox.</p>
+    </div>
+    <div class="reveal">
+      <form class="subscribe" id="subscribeForm" novalidate>
+        <input type="email" id="subEmail" placeholder="Your email address" aria-label="Email address" required>
+        <button type="submit" class="btn btn-outline">Subscribe</button>
+      </form>
+      <p class="fine">No frequency promises. No spam. Unsubscribe anytime.</p>
+      <p class="form-status" id="subStatus" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ENQUIRY ═══════════ -->
+<section class="enquiry" id="enquire">
+  <div class="wrap enquiry-grid">
+    <div class="reveal">
+      <p class="eyebrow">The Concierge</p>
+      <h2 class="display">Enquiry for <em>Commission</em>.</h2>
+      <p class="lede">Every Bondstone project begins with a conversation. Tell us about your vision, and we'll determine whether we're the right studio for it.</p>
+      <ul class="take-on">
+        <li>Private residences &amp; penthouses</li>
+        <li>Boutique hospitality &amp; short-lets</li>
+        <li>Luxury retail &amp; brand environments</li>
+      </ul>
+      <p class="enquiry-priority">We prioritise projects with clear intent, aligned budgets, and a commitment to exceptional materials. If that sounds like you, we would be delighted to talk.</p>
+    </div>
+    <form class="form-block reveal" id="enquiryForm" novalidate>
+      <div>
+        <span class="field-label">What type of project are you commissioning?</span>
+        <div class="chips" data-group="type" role="group" aria-label="Project type">
+          <button type="button" class="chip">Residential</button>
+          <button type="button" class="chip">Hospitality</button>
+          <button type="button" class="chip">Retail</button>
+          <button type="button" class="chip">Short-Let / Serviced Residence</button>
+          <button type="button" class="chip">Other</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Preferred timeline</span>
+        <div class="chips" data-group="timeline" role="group" aria-label="Preferred timeline">
+          <button type="button" class="chip">Immediately</button>
+          <button type="button" class="chip">1–3 Months</button>
+          <button type="button" class="chip">3–6 Months</button>
+          <button type="button" class="chip">6–12 Months</button>
+          <button type="button" class="chip">Beyond 12 Months</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Investment range</span>
+        <div class="chips" data-group="budget" role="group" aria-label="Investment range">
+          <button type="button" class="chip">Below ₦50M</button>
+          <button type="button" class="chip">₦50M – ₦100M</button>
+          <button type="button" class="chip">₦100M – ₦250M</button>
+          <button type="button" class="chip">₦250M – ₦500M</button>
+          <button type="button" class="chip">Above ₦500M</button>
+          <button type="button" class="chip">Prefer to discuss</button>
+        </div>
+      </div>
+      <div class="f-row">
+        <div>
+          <label class="field-label" for="fName">Full name</label>
+          <input class="f-input" id="fName" type="text" placeholder="e.g. Ama Adebayo" autocomplete="name">
+        </div>
+        <div>
+          <label class="field-label" for="fEmail">Email address</label>
+          <input class="f-input" id="fEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="f-row">
+        <div>
+          <label class="field-label" for="fPhone">Phone (optional)</label>
+          <input class="f-input" id="fPhone" type="tel" placeholder="+234" autocomplete="tel">
+        </div>
+        <div>
+          <label class="field-label" for="fLocation">Project location</label>
+          <input class="f-input" id="fLocation" type="text" placeholder="Abuja, Lagos, or diaspora">
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="fSummary">Project summary</label>
+        <textarea class="f-area" id="fSummary" placeholder="Tell us about the space, priorities, and desired mood."></textarea>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-gold">Request a Consultation</button>
+        <p class="form-status" id="enqStatus" role="status" style="margin-top:14px"></p>
+        <p class="form-note">Submissions open a pre-addressed email from your mail client. Connect a form service before public launch for silent delivery.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="wordmark">
+          <div class="wm-top">BONDSTONE</div>
+          <div class="wm-sub">Design &amp; Build Services</div>
+        </div>
+        <p class="foot-tag">Quietly assured, editorial interiors — crafted <em>end-to-end</em>.</p>
+        <p class="foot-desc">A design-build studio in Abuja delivering modern classic spaces with African material intelligence, from concept through construction, finishing, and styling. By appointment.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul class="foot-links">
+          <li><a href="#commissions">Commissions</a></li>
+          <li><a href="#studies">Design Direction</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#enquire">Enquire</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h4>Contact</h4>
+        <p>Concierge enquiries for residential, hospitality, and retail commissions.</p>
+        <!-- VERIFY these details before launch -->
+        <p>Enquiries: <a href="mailto:hello@bondstonedesign.com">hello@bondstonedesign.com</a></p>
+        <p>Abuja · Nigeria</p>
+        <div class="socials">
+          <a href="#" aria-label="Bondstone Design on Instagram">Instagram</a>
+          <a href="#" aria-label="Bondstone Design on Pinterest">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Bondstone Design &amp; Build Services. All rights reserved.</span>
+      <span><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; Crafted for discerning interiors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── constants (replace before launch) ── */
+const ENQUIRY_EMAIL = 'hello@bondstonedesign.com';
+
+/* ── header shadow ── */
+const header = document.getElementById('siteHeader');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+/* ── mobile menu ── */
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') navLinks.classList.remove('open');
+});
+
+/* ── scroll reveal ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── concept studies carousel ── */
+const track = document.getElementById('studiesTrack');
+const prevBtn = document.getElementById('prevStudy');
+const nextBtn = document.getElementById('nextStudy');
+function studyWidth(){
+  const card = track.querySelector('.study');
+  return card ? card.getBoundingClientRect().width + 28 : 400;
+}
+prevBtn.addEventListener('click', () => track.scrollBy({left:-studyWidth(), behavior:'smooth'}));
+nextBtn.addEventListener('click', () => track.scrollBy({left: studyWidth(), behavior:'smooth'}));
+function syncArrows(){
+  prevBtn.disabled = track.scrollLeft < 10;
+  nextBtn.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 10;
+}
+track.addEventListener('scroll', syncArrows, {passive:true});
+addEventListener('resize', syncArrows);
+syncArrows();
+
+/* ── touch archive ── */
+const MATERIALS = {
+  travertine:{cls:'mf-travertine', dark:true,  title:'Travertine',
+    body:'The foundation stone of the Bondstone palette — porous, warm, and honest about its age. We use it where light needs somewhere soft to land.'},
+  brass:{cls:'mf-brass', dark:false, title:'Burnished Brass',
+    body:'Our quiet metallic. Never polished to a mirror — always brushed, aged, and allowed to glow rather than shine. Brass carries the evening light.'},
+  walnut:{cls:'mf-walnut', dark:false, title:'Walnut',
+    body:'Depth and grounding. Walnut joinery gives a room its gravity — the dark note that lets travertine and linen feel luminous by contrast.'},
+  terracotta:{cls:'mf-terracotta', dark:false, title:'Terracotta',
+    body:'Earth, fired. Terracotta connects our interiors to the continent beneath them — used sparingly, as warmth rather than statement.'},
+  linen:{cls:'mf-linen', dark:true, title:'Linen',
+    body:'The soft architecture of a room. Linen diffuses light, softens acoustics, and ages with the grace we design every interior to earn.'},
+  raffia:{cls:'mf-raffia', dark:true, title:'Woven Raffia',
+    body:'Craft you can read by hand. Woven fibre brings African artisanship into the material language itself — texture as identity, never as decoration.'}
+};
+const archiveField = document.getElementById('archiveField');
+const archiveLabel = document.getElementById('archiveLabel');
+const archiveTitle = document.getElementById('archiveTitle');
+const archiveBody  = document.getElementById('archiveBody');
+const archiveNote  = document.getElementById('archiveNote');
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    const m = MATERIALS[sw.dataset.m];
+    document.querySelectorAll('.swatch').forEach(s => { s.classList.remove('active'); s.setAttribute('aria-selected','false'); });
+    sw.classList.add('active'); sw.setAttribute('aria-selected','true');
+    archiveNote.classList.add('fading');
+    setTimeout(() => {
+      archiveField.className = 'material-field wide ' + m.cls;
+      archiveLabel.textContent = m.title;
+      archiveLabel.className = 'mf-label' + (m.dark ? ' dark' : '');
+      archiveTitle.textContent = m.title;
+      archiveBody.textContent = m.body;
+      archiveNote.classList.remove('fading');
+    }, 220);
+  });
+});
+
+/* ── enquiry chips ── */
+document.querySelectorAll('.chips').forEach(group => {
+  group.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+  });
+});
+
+/* ── enquiry form → pre-addressed email (no-backend fallback) ── */
+document.getElementById('enquiryForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const pick = g => {
+    const c = document.querySelector(`.chips[data-group="${g}"] .chip.selected`);
+    return c ? c.textContent.trim() : '—';
+  };
+  const status = document.getElementById('enqStatus');
+  if (!val('fName') || !val('fEmail')) {
+    status.textContent = 'Please add your name and email address so we can respond.';
+    return;
+  }
+  const body = [
+    'New commission enquiry — Bondstone Design', '',
+    'Project type: ' + pick('type'),
+    'Timeline: ' + pick('timeline'),
+    'Investment range: ' + pick('budget'), '',
+    'Name: ' + val('fName'),
+    'Email: ' + val('fEmail'),
+    'Phone: ' + (val('fPhone') || '—'),
+    'Location: ' + (val('fLocation') || '—'), '',
+    'Summary:', (val('fSummary') || '—')
+  ].join('\n');
+  location.href = 'mailto:' + ENQUIRY_EMAIL +
+    '?subject=' + encodeURIComponent('Commission enquiry — ' + val('fName')) +
+    '&body=' + encodeURIComponent(body);
+  status.textContent = 'Your email draft has opened — send it and we will respond with a tailored next step.';
+});
+
+/* ── journal subscribe (front-end only until a list service is connected) ── */
+document.getElementById('subscribeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('subEmail').value.trim();
+  const status = document.getElementById('subStatus');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    status.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  location.href = 'mailto:' + ENQUIRY_EMAIL +
+    '?subject=' + encodeURIComponent('Journal subscription request') +
+    '&body=' + encodeURIComponent('Please add me to the Bondstone Journal: ' + email);
+  status.textContent = 'Thank you — your subscription request has been prepared.';
+});
+</script>
+</body>
+</html>
